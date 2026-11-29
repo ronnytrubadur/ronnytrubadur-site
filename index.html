@@ -871,69 +871,39 @@
     </section>
 
 
-    <!-- KOMMENDE SPILLEJOBBER -->
+    <!-- SPILLEJOBBER -->
 
-    <section
-      class="gigs"
-      id="spillejobber"
-    >
-
+    <section class="gigs" id="spillejobber">
       <div class="container">
-
         <div class="gigs-head">
-
-          <span class="section-label">
-            På kalenderen
-          </span>
-
-          <h2>
-            Kommende spillejobber
-          </h2>
-
+          <span class="section-label">På kalenderen</span>
+          <h2>Kommende spillejobber</h2>
         </div>
-
-
-        <div class="gig-list">
-
-
-          <div class="gig">
-
-            <div class="gig-date">
-              27. november 2026
-            </div>
-
-            <div class="gig-place">
-              HVK Lerkendal, Trondheim
-            </div>
-
-            <div class="gig-type">
-              Privat arrangement
-            </div>
-
+        <div class="gig-list" id="upcoming-gigs">
+          <div class="gig" data-date="2027-02-06">
+            <time class="gig-date" datetime="2027-02-06">6. februar 2027</time>
+            <div class="gig-place">Ugla, Trondheim</div>
+            <div class="gig-type">Privat arrangement</div>
           </div>
-
-
-          <div class="gig">
-
-            <div class="gig-date">
-              6. februar 2027
-            </div>
-
-            <div class="gig-place">
-              Ugla, Trondheim
-            </div>
-
-            <div class="gig-type">
-              Privat arrangement
-            </div>
-
-          </div>
-
-
         </div>
+        <p id="no-upcoming-gigs" hidden>Ingen nye spillejobber annonsert akkurat nå.</p>
 
+        <div class="gigs-head" style="margin-top: 48px;">
+          <h2>Tidligere spillejobber</h2>
+        </div>
+        <div class="gig-list" id="past-gigs">
+          <div class="gig" data-date="2026-11-27">
+            <time class="gig-date" datetime="2026-11-27">27. november 2026</time>
+            <div class="gig-place">HVK Lerkendal, Trondheim</div>
+            <div class="gig-type">Julebord</div>
+          </div>
+          <div class="gig" data-date="2026-08-15">
+            <time class="gig-date" datetime="2026-08-15">15. august 2026</time>
+            <div class="gig-place">Rennebu</div>
+            <div class="gig-type">40-årsdag</div>
+          </div>
+        </div>
       </div>
-
     </section>
 
 
@@ -1143,6 +1113,27 @@
         });
 
       });
+
+
+    // Behold historikken og flytt passerte datoer ved sidevisning.
+    const upcomingGigs = document.getElementById("upcoming-gigs");
+    const pastGigs = document.getElementById("past-gigs");
+    const noUpcomingGigs = document.getElementById("no-upcoming-gigs");
+    const dateParts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Oslo",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date());
+    const part = type => dateParts.find(item => item.type === type).value;
+    const today = [part("year"), part("month"), part("day")].join("-");
+    const gigs = Array.from(document.querySelectorAll("#spillejobber .gig[data-date]"));
+    const byDate = (a, b) => a.dataset.date.localeCompare(b.dataset.date);
+    gigs.filter(gig => gig.dataset.date >= today).sort(byDate)
+      .forEach(gig => upcomingGigs.appendChild(gig));
+    gigs.filter(gig => gig.dataset.date < today).sort((a, b) => byDate(b, a))
+      .forEach(gig => pastGigs.appendChild(gig));
+    noUpcomingGigs.hidden = upcomingGigs.children.length !== 0;
 
 
     document.getElementById("year").textContent =

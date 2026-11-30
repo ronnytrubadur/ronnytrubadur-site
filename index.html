@@ -60,7 +60,7 @@
     "url": "https://www.ronnytrubadur.no/",
     "image": "https://www.ronnytrubadur.no/ronny-trubadur-portrett.jpg",
     "email": "booking@ronnytrubadur.no",
-    "description": "Erfaren trubadur i Trondheim med live musikk til pub, firmafest, julebord, bursdag og private arrangement.",
+    "description": "Erfaren trubadur til pub, firmafest, julebord og private arrangementer i Trondheim, Trøndelag og Møre og Romsdal.",
     "genre": [
       "Rock",
       "Pop",
@@ -78,9 +78,17 @@
         "name": "Trøndelag"
       },
       {
+        "@type": "AdministrativeArea",
+        "name": "Møre og Romsdal"
+      },
+      {
         "@type": "Country",
         "name": "Norge"
       }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/1247402121795191",
+      "https://www.tiktok.com/@ronnytrubadur"
     ]
   }
   </script>
@@ -732,6 +740,29 @@
         transition: none !important;
       }
     }
+    .social-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-actions .button {
+      min-width: 140px;
+    }
+
+    .social-video {
+      padding-top: 0;
+      text-align: center;
+    }
+
+    .social-video .social-actions {
+      justify-content: center;
+    }
+
+    .social-video p {
+      color: var(--text-muted);
+    }
+
   </style>
 </head>
 
@@ -870,6 +901,20 @@
 
     </section>
 
+
+    <!-- VIDEOER -->
+
+    <section class="social-video" aria-labelledby="video-heading">
+      <div class="narrow">
+        <span class="section-label">Videoer</span>
+        <h2 id="video-heading">Se og hør meg spille</h2>
+        <p>På Facebook og TikTok deler jeg videoer fra spillejobber og musikkopptak.</p>
+        <div class="social-actions">
+            <a class="button secondary" href="https://www.facebook.com/1247402121795191" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="button secondary" href="https://www.tiktok.com/@ronnytrubadur" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+      </div>
+    </section>
 
     <!-- SPILLEJOBBER -->
 

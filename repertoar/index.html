@@ -5,11 +5,11 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Repertoar | Ronny Trubadur – Trubadur i Trondheim</title>
+  <title>Repertoar – 140 låter | Ronny Trubadur Trondheim</title>
 
   <meta
     name="description"
-    content="Se repertoaret til Ronny Trubadur – rock, pop, country, blues, norske favoritter og kjente låter til pub, fest og arrangement."
+    content="Søk i repertoaret til Ronny Trubadur: rock, pop, country, blues og norske favoritter til fest og arrangement i Trondheim, Trøndelag og Møre og Romsdal."
   >
 
   <meta name="robots" content="index, follow">
@@ -25,7 +25,7 @@
   <meta property="og:title" content="Repertoar | Ronny Trubadur">
   <meta
     property="og:description"
-    content="Se låtene Ronny Trubadur har med seg på spillejobb."
+    content="Finn kjente låter, søk etter artist eller låttittel og se videoer fra Ronny Trubadur."
   >
   <meta
     property="og:url"
@@ -689,6 +689,38 @@
         transition: none !important;
       }
     }
+    .social-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-actions .button {
+      min-width: 140px;
+    }
+
+    .social-video {
+      padding-top: 0;
+      text-align: center;
+    }
+
+    .social-video .social-actions {
+      justify-content: center;
+    }
+
+    .social-video p {
+      color: var(--text-muted);
+    }
+
+    .song-row[hidden],
+    .letter-group[hidden] {
+      display: none !important;
+    }
+
+    .intro-copy .social-actions {
+      margin-top: 22px;
+    }
+
   </style>
 </head>
 
@@ -799,6 +831,12 @@
             Har du en låt du gjerne vil ha med, send ønsket på forhånd.
             Jeg kan ikke love alt, men tar gjerne inn ønsker som passer.
           </p>
+
+          <p>Vil du se og høre meg spille? Se videoer på Facebook og TikTok.</p>
+          <div class="social-actions">
+            <a class="button secondary" href="https://www.facebook.com/1247402121795191" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="button secondary" href="https://www.tiktok.com/@ronnytrubadur" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
 
         </div>
 
@@ -1469,7 +1507,11 @@
       value
         .toLocaleLowerCase("nb-NO")
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/æ/g, "ae")
+        .replace(/ø/g, "o")
+        .replace(/\s+/g, " ")
+        .trim();
 
 
     function updateCount(number) {
@@ -1498,8 +1540,10 @@
       rows.forEach(row => {
 
         const match =
-          normalize(row.textContent)
-            .includes(query);
+          normalize([
+            row.querySelector(".artist").textContent,
+            row.querySelector(".song").textContent
+          ].join(" ")).includes(query);
 
         row.hidden = !match;
 

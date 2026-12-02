@@ -46,12 +46,6 @@
     rel="stylesheet"
   >
 
-  <link
-    rel="preload"
-    as="image"
-    href="ronny-trubadur-header.jpg"
-  >
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -145,17 +139,9 @@
        HEADER
        ================================================== */
 
-    .masthead {
-      width: 100%;
-      background-color: #090806;
-      overflow: hidden;
-    }
+    
 
-    .masthead img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    
 
 
     /* ==================================================
@@ -544,35 +530,13 @@
 
     @media (min-width: 761px) {
 
-      /*
-        Headerbildet vises nå som bakgrunn i kontrollert størrelse.
-        Det fylles IKKE lenger ut til hele skjermbredden.
-        Dermed blir RONNY TRUBADUR mindre og får plass.
-      */
+      
 
-      .masthead {
-        height: 430px;
+      
 
-        background-image:
-          url("ronny-trubadur-header.jpg");
+      
 
-        background-repeat: no-repeat;
-
-        background-position:
-          center 43%;
-
-        background-size:
-          1050px auto;
-      }
-
-      /*
-        Original <img> skjules kun på desktop.
-        Bildet brukes som bakgrunn i stedet.
-      */
-
-      .masthead img {
-        display: none;
-      }
+      
 
       /*
         Livebildet skal være et vanlig fotografi,
@@ -603,13 +567,7 @@
        STØRRE DESKTOP
        ================================================== */
 
-    @media (min-width: 1500px) {
-
-      .masthead {
-        background-size:
-          1100px auto;
-      }
-    }
+    
 
 
     /* ==================================================
@@ -618,21 +576,11 @@
 
     @media (max-width: 760px) {
 
-      /*
-        På mobil vises det vanlige bildet.
-        Ingen desktop-beskjæring.
-      */
+      
 
-      .masthead {
-        height: auto;
-        background-image: none;
-      }
+      
 
-      .masthead img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
+      
 
       .nav {
         min-height: 58px;
@@ -804,15 +752,7 @@
 
   <header>
 
-    <div class="masthead">
-
-      <img
-        src="ronny-trubadur-header.jpg"
-        alt="Ronny Trubadur"
-        fetchpriority="high"
-      >
-
-    </div>
+    
 
 
     <div class="nav-wrap">

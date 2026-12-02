@@ -721,6 +721,27 @@
       margin-top: 22px;
     }
 
+  
+    /* DEL NETTSIDEN */
+    .share-section {
+      padding: 54px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .share-inner { width: min(calc(100% - 34px), 640px); margin: 0 auto; }
+    .share-section h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0 0 12px; }
+    .share-section p { color: var(--text-muted); margin: 0 0 20px; }
+    .share-section .button { cursor: pointer; max-width: 100%; }
+    .share-section .button svg { width: 19px; height: 19px; margin-right: 10px; }
+    .share-copy { display: block; margin: 8px auto 0; min-height: 44px; padding: 8px 16px; background: transparent; color: var(--text-muted); font: inherit; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .share-section [hidden] { display: none !important; }
+    .share-url { display: block; width: 100%; margin: 10px 0; padding: 12px; background: var(--bg-soft); color: var(--text); border: 1px solid var(--line); font-size: 16px; }
+    .share-section .share-status { min-height: 1.5em; font-size: .9rem; margin: 0; }
+    .share-follow { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+    .share-follow a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+    .share-follow a:hover { color: var(--accent); }
+    @media(max-width:760px) { .share-section { padding: 42px 0; } }
+
   </style>
 </head>
 
@@ -1433,6 +1454,26 @@
     </section>
 
 
+    <!-- DEL NETTSIDEN -->
+    <section id="del" class="share-section" aria-labelledby="share-heading" data-url="https://www.ronnytrubadur.no/repertoar/" data-title="Repertoar | Ronny Trubadur" data-text="Se repertoaret til Ronny Trubadur.">
+      <div class="share-inner">
+        <span class="section-label">Tips en venn</span>
+        <h2 id="share-heading">Kjenner du noen som trenger en trubadur?</h2>
+        <p>Del gjerne nettsiden min videre!</p>
+        <button type="button" class="button secondary" data-share hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg>
+          Del Ronny Trubadur
+        </button>
+        <button type="button" class="share-copy" data-copy hidden>Kopier lenke</button>
+        <input class="share-url" data-manual type="url" readonly value="https://www.ronnytrubadur.no/repertoar/" aria-label="Nettadresse til deling">
+        <p class="share-status" data-status role="status" aria-live="polite"></p>
+        <div class="share-follow" aria-label="Følg Ronny Trubadur">
+          <a href="https://www.facebook.com/1247402121795191" target="_blank" rel="noopener noreferrer">Følg på Facebook</a>
+          <a href="https://www.tiktok.com/@ronnytrubadur" target="_blank" rel="noopener noreferrer">Følg på TikTok</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
 
@@ -1595,6 +1636,51 @@
     document.getElementById("year").textContent =
       new Date().getFullYear();
 
+  </script>
+
+  <script>
+  (() => {
+    const section = document.getElementById("del");
+    const shareButton = section.querySelector("[data-share]");
+    const copyButton = section.querySelector("[data-copy]");
+    const manual = section.querySelector("[data-manual]");
+    const status = section.querySelector("[data-status]");
+    const url = section.dataset.url;
+    const payload = {title: section.dataset.title, text: section.dataset.text, url};
+    const showManual = () => {
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+      status.textContent = "Kopier nettadressen manuelt.";
+    };
+    const copy = async () => {
+      status.textContent = "";
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(url);
+        manual.hidden = true;
+        status.textContent = "Lenken er kopiert!";
+      } catch (_) { showManual(); }
+    };
+    shareButton.hidden = false;
+    copyButton.hidden = false;
+    manual.hidden = true;
+    shareButton.addEventListener("click", async () => {
+      status.textContent = "";
+      if (typeof navigator.share === "function") {
+        try {
+          if (typeof navigator.canShare !== "function" || navigator.canShare(payload)) {
+            await navigator.share(payload);
+            return;
+          }
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+      await copy();
+    });
+    copyButton.addEventListener("click", copy);
+  })();
   </script>
 
 </body>

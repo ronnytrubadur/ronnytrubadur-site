@@ -10,7 +10,7 @@
 const $=id=>document.getElementById(id);
 function message(el,text,error=false){el.textContent=text;el.classList.toggle("error",error);}
 async function request(data,token="",query=""){
- const options={method:data?"POST":"GET",headers:{},cache:"no-store"};
+ const options={method:data?"POST":"GET",headers:{apikey:"sb_publishable_zJ0gr6YI0YcKGLbY0jjTWg_fgeBUhhS"},cache:"no-store"};
  if(data){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(data);}
  if(token)options.headers.Authorization="Bearer "+token;
  const c=new AbortController();options.signal=c.signal;const timer=setTimeout(()=>c.abort(),12000);

@@ -784,6 +784,18 @@
     .share-follow a:hover { color: var(--accent); }
     @media(max-width:760px) { .share-section { padding: 42px 0; } }
 
+  
+    /* ANMELDELSER */
+    .reviews-section { border-top:1px solid var(--line); }
+    .reviews-section .reviews-intro { color:var(--text-muted); max-width:640px; margin:0 0 24px; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:14px; margin:24px 0; }
+    .review-card { padding:22px; background:var(--bg-soft); border:1px solid var(--line); overflow-wrap:anywhere; }
+    .review-card .review-stars { color:var(--accent); letter-spacing:.1em; font-size:1.1rem; margin-bottom:10px; }
+    .review-card p { margin:12px 0; white-space:pre-wrap; color:var(--text); }
+    .review-card small { color:var(--text-muted); display:block; }
+    .review-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .reviews-section [hidden] { display:none!important; }
+
   </style>
 </head>
 
@@ -1075,6 +1087,20 @@
     </section>
 
 
+    <!-- ANMELDELSER -->
+    <section id="kundeomtaler" class="reviews-section" aria-labelledby="reviews-heading">
+      <div class="narrow">
+        <span class="section-label">Tilbakemeldinger</span>
+        <h2 id="reviews-heading">Hva sier publikum?</h2>
+        <p class="reviews-intro">Har du opplevd meg live? Jeg setter stor pris på ærlige tilbakemeldinger.</p>
+        <div id="home-reviews" class="reviews-grid" hidden></div>
+        <div class="review-actions">
+          <a class="button secondary" href="/anmeldelser/">Les anmeldelser</a>
+          <a class="button secondary" href="/anmeldelser/#anmeld">Skriv en anmeldelse</a>
+        </div>
+      </div>
+    </section>
+
     <!-- BOOKING -->
 
     <section
@@ -1270,6 +1296,33 @@
     });
     copyButton.addEventListener("click", copy);
   })();
+  </script>
+
+<script>
+    (() => {
+      const target=document.getElementById("home-reviews");
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),8000);
+      fetch("https://vtqxgapbfroqfjaasxkv.supabase.co/functions/v1/reviews?limit=3",{headers:{apikey:"sb_publishable_zJ0gr6YI0YcKGLbY0jjTWg_fgeBUhhS"},cache:"no-store",signal:controller.signal})
+        .then(response=>{if(!response.ok)throw Error();return response.json()})
+        .then(data=>{
+          if(!Array.isArray(data.reviews)||!data.reviews.length)return;
+          for(const review of data.reviews.slice(0,3)){
+            const rating=Number(review.rating);
+            if(!Number.isInteger(rating)||rating<1||rating>5)continue;
+            const article=document.createElement("article");article.className="review-card";
+            const stars=document.createElement("div");stars.className="review-stars";stars.textContent="★".repeat(rating)+"☆".repeat(5-rating);stars.setAttribute("aria-label",rating+" av 5 stjerner");
+            const name=document.createElement("strong");name.textContent=review.display_name||"Anonym";
+            const source=document.createElement("small");source.textContent=review.source==="organizer"?"Arrangørreferanse":"Publikumsomtale";
+            article.append(stars,name,source);
+            if(typeof review.body==="string"&&review.body){const body=document.createElement("p");body.textContent=review.body.length>240?review.body.slice(0,240).trimEnd()+"…":review.body;article.append(body);}
+            target.append(article);
+          }
+          target.hidden=!target.children.length;
+        })
+        .catch(()=>{/* Booking og navigasjon skal alltid fungere, også ved databasefeil. */})
+        .finally(()=>clearTimeout(timer));
+    })();
   </script>
 
 </body>

@@ -28,7 +28,7 @@
 const $=id=>document.getElementById(id);
 function message(el,text,error=false){el.textContent=text;el.classList.toggle("error",error);}
 async function request(data,token="",query=""){
- const options={method:data?"POST":"GET",headers:{},cache:"no-store"};
+ const options={method:data?"POST":"GET",headers:{apikey:"sb_publishable_zJ0gr6YI0YcKGLbY0jjTWg_fgeBUhhS"},cache:"no-store"};
  if(data){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(data);}
  if(token)options.headers.Authorization="Bearer "+token;
  const c=new AbortController();options.signal=c.signal;const timer=setTimeout(()=>c.abort(),12000);
@@ -61,7 +61,7 @@ else {
 const radios=Array.from(document.querySelectorAll("#rating input"));
 const labels=["","Ikke fornøyd","Under forventning","Helt greit","Veldig bra","Fantastisk"];
 radios.forEach(r=>r.addEventListener("change",()=>{const v=Number(r.value);radios.forEach(x=>x.parentElement.classList.toggle("on",Number(x.value)<=v));$("rating-label").textContent=labels[v];}));
-$("form").addEventListener("submit",async e=>{e.preventDefault();const selected=radios.find(r=>r.checked);if(!selected)return;$("submit").disabled=true;message($("form-status"),"Sender …");try{const t=getToken();const consent=$("consent").checked;await request({action:"submit",code,source,rating:Number(selected.value),name:$("name").value,body:$("body").value,consent,website:$("website").value,token:t});$("receipt").value="https://www.ronnytrubadur.no/anmeldelser/#slett="+t;$("thanks-text").textContent=consent?"Tilbakemeldingen er mottatt og venter på gjennomgang.":"Din private tilbakemelding er mottatt.";$("anmeld").hidden=true;$("thanks").hidden=false;$("thanks").scrollIntoView({block:"start"});$("form").reset();}catch(err){message($("form-status"),err.message,true);$("submit").disabled=false;}});
+$("form").addEventListener("submit",async e=>{e.preventDefault();const selected=radios.find(r=>r.checked);if(!selected)return;$("submit").disabled=true;message($("form-status"),"Sender …");try{const t=getToken();const consent=$("consent").checked;const result=await request({action:"submit",code,source,rating:Number(selected.value),name:$("name").value,body:$("body").value,consent,website:$("website").value,token:t});$("receipt").value="https://www.ronnytrubadur.no/anmeldelser/#slett="+t;$("thanks-text").textContent=result.consent?"Tilbakemeldingen er mottatt og venter på gjennomgang.":"Din private tilbakemelding er mottatt.";$("anmeld").hidden=true;$("thanks").hidden=false;$("thanks").scrollIntoView({block:"start"});$("form").reset();}catch(err){message($("form-status"),err.message,true);$("submit").disabled=false;}});
 $("copy-receipt").onclick=async()=>{await copyText($("receipt").value,$("receipt-status"));$("receipt").focus();$("receipt").select();};
 $("share").onclick=async()=>{const url="https://www.ronnytrubadur.no/";try{if(navigator.share){await navigator.share({title:"Ronny Trubadur",text:"Live musikk til pub, fest og arrangement.",url});return}}catch(e){if(e.name==="AbortError")return;}await copyText(url,$("share-status"));};
 </script><footer>© Ronny Trubadur · <a href="mailto:booking@ronnytrubadur.no">booking@ronnytrubadur.no</a></footer></body></html>

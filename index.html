@@ -746,6 +746,9 @@
     .review-actions { display:flex; flex-wrap:wrap; gap:12px; }
     .reviews-section [hidden] { display:none!important; }
 
+    .gig-clip { margin: 1.5rem auto; width: min(100%, 22rem); }
+    .gig-clip video { display: block; width: 100%; height: auto; background: #111; }
+    .gig-clip figcaption { margin-top: .5rem; }
   </style>
 </head>
 
@@ -886,6 +889,14 @@
       <div class="narrow">
         <span class="section-label">Videoer</span>
         <h2 id="video-heading">Se og hør meg spille</h2>
+        <figure class="gig-clip">
+          <video controls playsinline preload="none" width="512" height="910"
+            aria-labelledby="gig-clip-title" poster="/media/vinsjan-lerkendal.jpg">
+            <source src="/media/vinsjan-lerkendal.mp4" type="video/mp4">
+            <a href="/media/vinsjan-lerkendal.mp4">Åpne videoen</a>
+          </video>
+          <figcaption id="gig-clip-title">Vinsjan på kaia – live fra Lerkendal</figcaption>
+        </figure>
         <p>På Facebook og TikTok deler jeg videoer fra spillejobber og musikkopptak.</p>
         <div class="social-actions">
             <a class="button secondary" href="https://www.facebook.com/1247402121795191" target="_blank" rel="noopener noreferrer">Facebook</a>

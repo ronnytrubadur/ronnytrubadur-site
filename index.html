@@ -845,6 +845,7 @@
 
         <a
           class="button"
+          data-booking-click
           href="mailto:booking@ronnytrubadur.no?subject=Forespørsel%20om%20spillejobb"
         >
           Sjekk ledig dato
@@ -1084,6 +1085,7 @@
 
         <a
           class="button"
+          data-booking-click
           href="mailto:booking@ronnytrubadur.no?subject=Forespørsel%20om%20spillejobb"
         >
           Sjekk ledig dato
@@ -1275,5 +1277,18 @@
     })();
   </script>
 
+<script>
+    for (const link of document.querySelectorAll("[data-booking-click]")) {
+      link.addEventListener("click", () => {
+        fetch("https://vtqxgapbfroqfjaasxkv.supabase.co/rest/v1/rpc/rt_record_booking_click", {
+          method: "POST",
+          headers: { apikey: "sb_publishable_zJ0gr6YI0YcKGLbY0jjTWg_fgeBUhhS", "Content-Type": "application/json" },
+          body: "{}",
+          keepalive: true,
+          referrerPolicy: "no-referrer"
+        }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

@@ -36,7 +36,7 @@
     content="https://www.ronnytrubadur.no/ronny-trubadur-header.jpg"
   >
 
-  <link rel="icon" href="logo.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -860,9 +860,12 @@
         <figure>
 
           <img
-            src="ronny-trubadur-live.jpg"
+            src="/artist-1086.webp"
+            srcset="/artist-780.webp 780w, /artist-1086.webp 1086w"
+            sizes="100vw"
+            width="1086" height="1448"
             alt="Ronny Trubadur spiller gitar og synger"
-            loading="lazy"
+            fetchpriority="high"
           >
 
         </figure>

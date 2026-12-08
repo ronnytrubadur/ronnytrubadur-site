@@ -833,7 +833,7 @@
           Trubadur i Trondheim
         </h1>
 
-        <p class="lead">Jeg spiller gitar og synger på puber, firmafester, julebord og private fester. Jeg tar gjerne låtønsker og spiller mest i Trøndelag og Møre og Romsdal, men tar også oppdrag andre steder.</p>
+        <p class="lead"><a href="/afterski/">Afterski</a>, pubkveld eller fest? Jeg spiller låter folk kan synge med på, og tar gjerne imot låtønsker. Jeg spiller mest i Trøndelag og Møre og Romsdal, men reiser gjerne.</p>
 
         <a
           class="button"
@@ -999,6 +999,8 @@
           Send dato, sted og litt om arrangementet, så svarer jeg på
           tilgjengelighet og opplegg.
         </p>
+
+        <p><a href="/firmafest/">Livemusikk til firmafest</a></p>
 
         <div class="price">
           Fra 9 000 kr
@@ -1203,18 +1205,6 @@
     })();
   </script>
 
-<script>
-    for (const link of document.querySelectorAll("[data-booking-click]")) {
-      link.addEventListener("click", () => {
-        fetch("https://vtqxgapbfroqfjaasxkv.supabase.co/rest/v1/rpc/rt_record_booking_click", {
-          method: "POST",
-          headers: { apikey: "sb_publishable_zJ0gr6YI0YcKGLbY0jjTWg_fgeBUhhS", "Content-Type": "application/json" },
-          body: "{}",
-          keepalive: true,
-          referrerPolicy: "no-referrer"
-        }).catch(() => {});
-      });
-    }
-  </script>
+<script src="/booking-klikk.js" defer></script>
 </body>
 </html>

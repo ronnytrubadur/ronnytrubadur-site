@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.ronnytrubadur.no/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.ronnytrubadur.no/repertoar/</loc>
@@ -19,4 +19,6 @@
   <url><loc>https://www.ronnytrubadur.no/anmeldelser/les/</loc></url>
   <url><loc>https://www.ronnytrubadur.no/spillejobber/</loc></url>
   <url><loc>https://www.ronnytrubadur.no/spillejobber/lerkendal-2026/</loc></url>
+  <url><loc>https://www.ronnytrubadur.no/afterski/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ronnytrubadur.no/firmafest/</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

@@ -16,3 +16,7 @@ figure { margin: 1rem 0; }
 video { display: block; width: min(100%, 22rem); height: auto; }
 figcaption, footer { color: var(--muted); font-size: .95rem; }
 footer { padding: 1.5rem 0; }
+
+.reel { display: block; width: min(100%, 22rem); aspect-ratio: 9 / 16; position: relative; border: 0; }
+.reel img { display: block; width: 100%; height: 100%; }
+.reel span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #17120d; color: var(--text); padding: .55rem 1rem; white-space: nowrap; }

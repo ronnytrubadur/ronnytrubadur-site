@@ -701,6 +701,7 @@
     @media(max-width:760px) { .share-section { padding: 42px 0; } }
 
   </style>
+  <script defer src="/booking-klikk.js"></script>
 </head>
 
 
@@ -1378,6 +1379,7 @@
 
             <a
               class="button"
+              data-booking-click
               href="mailto:booking@ronnytrubadur.no?subject=Forespørsel%20om%20spillejobb"
             >
               Spør om ledig dato
@@ -1426,7 +1428,7 @@
 
     © <span id="year"></span> Ronny Trubadur ·
 
-    <a href="mailto:booking@ronnytrubadur.no">
+    <a data-booking-click href="mailto:booking@ronnytrubadur.no">
       booking@ronnytrubadur.no
     </a>
 

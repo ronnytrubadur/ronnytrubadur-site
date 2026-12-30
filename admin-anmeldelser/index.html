@@ -24,6 +24,8 @@ input[type="date"]::-webkit-datetime-edit {
 .toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 24rem; }
 .toolbar button { font: 500 1rem Inter, system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
 .status:empty { margin: 0; min-height: 0; }
+#finished-events .actions button { max-width: 100%; overflow-wrap: anywhere; }
+#finished-events h3 { overflow-wrap: anywhere; }
 #event-editor > summary { padding: 12px 0; font-weight: 600; }
 #event-editor { margin: 12px 0 0; }
 summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
@@ -78,7 +80,19 @@ async function request(data,token="",query=""){
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;}
 function stars(r){return "★".repeat(Math.max(0,Math.min(5,Number(r)||0)))+"☆".repeat(5-Math.max(0,Math.min(5,Number(r)||0)));}
 function dateText(v){try{return new Date(v).toLocaleDateString("nb-NO",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Oslo"})}catch{return ""}}
-async function copyText(v,el){try{await navigator.clipboard.writeText(v);message(el,"Lenken er kopiert.");}catch{message(el,"Marker og kopier lenken manuelt.");}}
+async function copyText(v, el) {
+  try {
+    await navigator.clipboard.writeText(v);
+    message(el, "Lenken er kopiert.");
+    return true;
+  } catch {
+    message(el, "Marker og kopier lenken manuelt.");
+    return false;
+  }
+}
+function organizerUrl(event) {
+  return "https://www.ronnytrubadur.no/anmeldelser/#r=" + event.organizer_code;
+}
 function button(label,fn,secondary=true){const b=node("button",label,secondary?"secondary":"");b.type="button";b.addEventListener("click",fn);return b;}
 
 let token="",offset=0,loadVersion=0,editingId=null;
@@ -107,9 +121,40 @@ function renderEvents(events) {
   if (!active.length) $("events").append(node("p", "Ingen aktive arrangementer.", "muted"));
   const finished = events.filter(event => event.finished);
   $("archive").hidden = !finished.length;
+  let clearPrevious;
   $("finished-events").replaceChildren(...finished.map(event => {
     const row = node("div", undefined, "admin-row");
-    row.append(node("h3", event.public_label), node("p", dateText(event.event_date + "T12:00:00Z")), finishButton(event));
+    row.append(node("h3", event.public_label), node("p", dateText(event.event_date + "T12:00:00Z")));
+    const actions = node("div", undefined, "actions");
+    const status = node("p", undefined, "status");
+    status.setAttribute("role", "status");
+    const manual = node("input");
+    manual.readOnly = true;
+    manual.hidden = true;
+    manual.setAttribute("aria-label", "Privat arrangørlenke");
+    const copy = button("Kopier arrangørlenke", async () => {
+      const url = organizerUrl(event);
+      clearPrevious?.();
+      clearPrevious = () => {
+        manual.hidden = true;
+        manual.value = "";
+        message(status, "");
+      };
+      if (await copyText(url, status)) {
+        message(status, "Lenken er kopiert. Del den bare med arrangøren.");
+      } else {
+        manual.value = url;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+      }
+    });
+    if (!event.organizer_code || !event.reviews_open) {
+      copy.disabled = true;
+      message(status, event.reviews_open ? "Arrangørlenken mangler." : "Innsending er stengt.");
+    }
+    actions.append(copy, finishButton(event));
+    row.append(actions, status, manual);
     return row;
   }));
 }
@@ -123,7 +168,7 @@ $("general-review").addEventListener("toggle", () => {
     catch { message($("general-review-status"), "QR-koden kunne ikke vises. Bruk lenken over."); }
   }
 });
-function eventCard(ev){const div=node("div",undefined,"admin-row");div.append(node("h3",ev.public_label),node("p",dateText(ev.event_date+"T12:00:00Z")+" · "+ev.kind+" · "+(ev.reviews_open?"Åpen":"Stengt")));const url="https://www.ronnytrubadur.no/anmeldelser/#e="+ev.audience_code;const org="https://www.ronnytrubadur.no/anmeldelser/#r="+ev.organizer_code;const detail=node("details");detail.append(node("summary","Vis lenker og QR-kode"));const l=node("label","Publikumslenke");const input=node("input");input.readOnly=true;input.value=url;l.append(input);detail.append(l,button("Kopier publikumslenke",()=>copyText(url,$("admin-status"))));try{const c=qrCanvas(url);detail.append(c,button("Lagre QR-kode",()=>{const a=node("a");a.href=c.toDataURL("image/png");a.download="ronny-trubadur-qr-"+ev.event_date+".png";a.click();}));}catch{detail.append(node("p","QR-kode kunne ikke vises. Bruk publikumslenken."));}const l2=node("label","Privat arrangørlenke – ikke del med publikum");const i2=node("input");i2.readOnly=true;i2.value=org;l2.append(i2);const orgSection=node("div",undefined,"organizer-link");orgSection.append(l2,button("Kopier arrangørlenke",()=>copyText(org,$("admin-status"))));detail.append(orgSection);div.append(detail,finishButton(ev),button("Rediger arrangement",()=>editEvent(ev)),button(ev.reviews_open?"Steng innsending":"Åpne innsending",async()=>{try{await request({action:"admin_event_open",id:ev.id,open:!ev.reviews_open},token);await load();}catch(e){message($("admin-status"),e.message,true);}}));return div;}
+function eventCard(ev){const div=node("div",undefined,"admin-row");div.append(node("h3",ev.public_label),node("p",dateText(ev.event_date+"T12:00:00Z")+" · "+ev.kind+" · "+(ev.reviews_open?"Åpen":"Stengt")));const url="https://www.ronnytrubadur.no/anmeldelser/#e="+ev.audience_code;const org=organizerUrl(ev);const detail=node("details");detail.append(node("summary","Vis lenker og QR-kode"));const l=node("label","Publikumslenke");const input=node("input");input.readOnly=true;input.value=url;l.append(input);detail.append(l,button("Kopier publikumslenke",()=>copyText(url,$("admin-status"))));try{const c=qrCanvas(url);detail.append(c,button("Lagre QR-kode",()=>{const a=node("a");a.href=c.toDataURL("image/png");a.download="ronny-trubadur-qr-"+ev.event_date+".png";a.click();}));}catch{detail.append(node("p","QR-kode kunne ikke vises. Bruk publikumslenken."));}const l2=node("label","Privat arrangørlenke – ikke del med publikum");const i2=node("input");i2.readOnly=true;i2.value=org;l2.append(i2);const orgSection=node("div",undefined,"organizer-link");orgSection.append(l2,button("Kopier arrangørlenke",()=>copyText(org,$("admin-status"))));detail.append(orgSection);div.append(detail,finishButton(ev),button("Rediger arrangement",()=>editEvent(ev)),button(ev.reviews_open?"Steng innsending":"Åpne innsending",async()=>{try{await request({action:"admin_event_open",id:ev.id,open:!ev.reviews_open},token);await load();}catch(e){message($("admin-status"),e.message,true);}}));return div;}
 function reviewCard(r,events){const div=node("div",undefined,"admin-row");div.append(node("div",stars(r.rating),"stars"),node("strong",(r.display_name||"Anonym")+" · "+(r.source==="organizer"?"Arrangørreferanse":"Publikum")),node("p",r.body||"(Kun stjerner)"),node("small",dateText(r.created_at)+" · "+(events.find(e=>e.id===r.event_id)?.public_label||"Generell omtale")+" · "+r.status));if(r.rejection_reason)div.append(node("p","Avvisningsgrunn: "+r.rejection_reason,"muted"));const deletion=node("details",undefined,"delete-review");deletion.append(node("summary","Slett tilbakemelding"));const why=node("select");why.setAttribute("aria-label","Slettegrunn");for(const [value,label] of [["","Velg slettegrunn"],["requested","Ønsket av avsender"],["test","Testomtale"],["spam","Spam"],["duplicate","Duplikat"],["privacy","Personvern"],["abuse","Sjikane"],["unrelated","Ikke relevant"]]){const o=node("option",label);o.value=value;why.append(o);}deletion.append(why,button("Slett permanent",async()=>{if(!why.value){message($("admin-status"),"Velg en saklig slettegrunn.",true);return;}if(!confirm("Vil du slette denne tilbakemeldingen permanent?"))return;try{await request({action:"admin_delete",id:r.id,reason:why.value},token);await load();}catch(e){message($("admin-status"),e.message,true);}}));if(!r.consent){div.append(node("p","Privat – ingen publiseringstillatelse.","muted"),deletion);return div;}const controls=node("div",undefined,"actions");const change=async(status,reason)=>{try{await request({action:"admin_moderate",id:r.id,status,reason},token);await load();}catch(e){message($("admin-status"),e.message,true);}};if(r.status!=="published")controls.append(button("Publiser",()=>change("published"),false));else controls.append(button("Til ny vurdering",()=>change("pending")));const reason=node("select");for(const [v,t] of [["","Velg eventuell avvisningsgrunn"],["spam","Spam"],["duplicate","Duplikat"],["privacy","Personvern"],["abuse","Sjikanerende innhold"],["unrelated","Ikke relevant"]]){const o=node("option",t);o.value=v;reason.append(o);}controls.append(reason,button("Avvis",()=>{if(!reason.value){message($("admin-status"),"Velg en saklig avvisningsgrunn.",true);return;}change("rejected",reason.value);}));div.append(controls,deletion);return div;}
 const bookingPages = new Map([
   ["/", "Forsiden"],

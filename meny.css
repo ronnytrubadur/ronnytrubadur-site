@@ -1,0 +1,128 @@
+.rt-header {
+  --menu-bg: #0e0d0b;
+  --menu-text: #f3ebdd;
+  --menu-gold: #c88a3d;
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: var(--menu-bg);
+  border-bottom: 1px solid rgba(243, 235, 221, .13);
+}
+
+.rt-header .nav {
+  max-width: 1180px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.rt-header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #b7aa9a;
+  font: 400 .95rem/1.65 Oswald, sans-serif;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.rt-header .nav-name {
+  color: var(--menu-text);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: .07em;
+  flex-shrink: 0;
+  max-width: calc(100% - 44px);
+  overflow-wrap: anywhere;
+}
+
+.rt-header .nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 clamp(14px, 3vw, 28px);
+}
+
+.rt-header .booking-link { color: var(--menu-gold); }
+.rt-header a:hover, .rt-header a:focus-visible { color: var(--menu-text); }
+.rt-header a[aria-current="page"] {
+  color: var(--menu-text);
+  text-decoration: underline var(--menu-gold) 2px;
+  text-underline-offset: .3em;
+}
+.rt-header :focus-visible {
+  outline: 2px solid var(--menu-gold);
+  outline-offset: 3px;
+}
+
+.rt-header .menu-button {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 10px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rt-header .menu-button span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px auto;
+  background: var(--menu-text);
+}
+
+@media (max-width: 47.5em) {
+  .rt-header .nav {
+    min-height: 58px;
+    padding: 0 18px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .rt-header .nav-links {
+    flex-flow: column nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+  }
+
+  .rt-header .nav-links a {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(243, 235, 221, .08);
+  }
+
+  /* Gi plass til linjeskift mens skrifttypen lastes ved direkte hopp uten skript. */
+  .rt-header:not(.menu-ready) + main #lerkendal { scroll-margin-top: 3rem; }
+
+  .rt-header.menu-ready .nav { flex-wrap: nowrap; }
+  .rt-header.menu-ready .menu-button { display: block; }
+  .rt-header.menu-ready .nav-links {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    left: 0;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    padding: 14px 20px 20px;
+    background: var(--menu-bg);
+    border-bottom: 1px solid rgba(243, 235, 221, .13);
+  }
+
+  .rt-header.menu-ready .nav-links.open { display: flex; }
+}

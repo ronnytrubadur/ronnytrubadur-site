@@ -12,12 +12,29 @@
   <meta property="og:url" content="https://www.ronnytrubadur.no/afterski/">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="/arrangement.css">
+  <script defer src="/meny.js"></script>
   <script defer src="/booking-klikk.js"></script>
   <script defer src="/anmeldelser/utdrag.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="stylesheet" href="/meny.css">
 </head>
 <body>
-<header><a class="brand" href="/">Ronny Trubadur</a><a href="/">Til forsiden</a></header>
+<header class="rt-header">
+  <nav class="nav" aria-label="Hovedmeny">
+    <a class="nav-name" href="/" aria-label="Ronny Trubadur – til forsiden">Ronny Trubadur</a>
+    <button class="menu-button" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="/firmafest/">Firmafest</a>
+      <a href="/afterski/" aria-current="page">Afterski</a>
+      <a href="/spillejobber/">Spillejobber</a>
+      <a href="/repertoar/">Repertoar</a>
+      <a class="booking-link" href="/#booking">Booking</a>
+      <a href="/admin-anmeldelser/" rel="nofollow">Admin</a>
+    </div>
+  </nav>
+</header>
 <main>
   <section>
     <h1>Trubadur til afterski</h1>

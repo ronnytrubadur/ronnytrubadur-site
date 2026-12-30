@@ -46,6 +46,7 @@
     rel="stylesheet"
   >
 
+  <script defer src="/meny.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 
   <style>
@@ -97,94 +98,6 @@
     input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
-    }
-
-
-    /* ==================================================
-       HEADER
-       ================================================== */
-
-    
-
-    
-
-
-    /* ==================================================
-       NAV
-       ================================================== */
-
-    .nav-wrap {
-      position: relative;
-      background: #0E0D0B;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      max-width: var(--max-width);
-      min-height: 64px;
-      margin: 0 auto;
-      padding: 0 24px;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .nav-name {
-      font-family: "Oswald", sans-serif;
-      font-size: 1.05rem;
-      font-weight: 500;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      font-family: "Oswald", sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.055em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--text);
-    }
-
-    .nav-links .current {
-      color: var(--text);
-    }
-
-    .nav-links .booking-link {
-      color: var(--accent);
-    }
-
-    .menu-button {
-      display: none;
-      width: 44px;
-      height: 44px;
-      padding: 10px;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .menu-button span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      margin: 5px auto;
-      background: var(--text);
     }
 
 
@@ -519,65 +432,10 @@
 
 
     /* ==================================================
-       DESKTOP
-       SAMME HEADER SOM FORSIDEN
-       ================================================== */
-
-    
-
-
-    
-
-
-    /* ==================================================
        MOBIL
        ================================================== */
 
     @media (max-width: 760px) {
-
-      
-
-      
-
-      .nav {
-        min-height: 58px;
-        padding: 0 18px;
-      }
-
-      .menu-button {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-
-        position: absolute;
-        top: 58px;
-        left: 0;
-        right: 0;
-        z-index: 20;
-
-        padding: 14px 20px 20px;
-
-        background: #0E0D0B;
-        border-bottom: 1px solid var(--line);
-
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        width: 100%;
-        padding: 12px 0;
-
-        border-bottom: 1px solid rgba(243, 235, 221, 0.08);
-      }
-
       .container {
         width: min(calc(100% - 34px), var(--max-width));
       }
@@ -706,78 +564,28 @@
 
   </style>
   <script defer src="/booking-klikk.js"></script>
+  <link rel="stylesheet" href="/meny.css">
 </head>
 
 
 <body>
 
-  <header>
-
-    
-
-
-    <div class="nav-wrap">
-
-      <nav class="nav" aria-label="Hovedmeny">
-
-        <a
-          class="nav-name"
-          href="../"
-        >
-          Ronny Trubadur
-        </a>
-
-
-        <button
-          class="menu-button"
-          type="button"
-          aria-label="Åpne meny"
-          aria-expanded="false"
-          aria-controls="nav-links"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-
-        <div
-          class="nav-links"
-          id="nav-links"
-        >
-
-          <a href="../#spillejobber">
-            Spillejobber
-          </a>
-
-          <a
-            href="./"
-            class="current"
-            aria-current="page"
-          >
-            Repertoar
-          </a>
-
-          <a href="../#om">
-            Om Ronny
-          </a>
-
-          <a
-            class="booking-link"
-            href="../#booking"
-          >
-            Booking
-          </a>
-
-          <a href="/admin-anmeldelser/" rel="nofollow">Admin</a>
-
-        </div>
-
-      </nav>
-
+<header class="rt-header">
+  <nav class="nav" aria-label="Hovedmeny">
+    <a class="nav-name" href="/" aria-label="Ronny Trubadur – til forsiden">Ronny Trubadur</a>
+    <button class="menu-button" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="/firmafest/">Firmafest</a>
+      <a href="/afterski/">Afterski</a>
+      <a href="/spillejobber/">Spillejobber</a>
+      <a href="/repertoar/" aria-current="page">Repertoar</a>
+      <a class="booking-link" href="/#booking">Booking</a>
+      <a href="/admin-anmeldelser/" rel="nofollow">Admin</a>
     </div>
-
-  </header>
+  </nav>
+</header>
 
 
   <main>
@@ -1440,44 +1248,6 @@
 
 
   <script>
-
-    const menuButton =
-      document.querySelector(".menu-button");
-
-    const navLinks =
-      document.querySelector("#nav-links");
-
-
-    menuButton.addEventListener("click", () => {
-
-      const open =
-        navLinks.classList.toggle("open");
-
-      menuButton.setAttribute(
-        "aria-expanded",
-        open ? "true" : "false"
-      );
-
-    });
-
-
-    navLinks
-      .querySelectorAll("a")
-      .forEach(link => {
-
-        link.addEventListener("click", () => {
-
-          navLinks.classList.remove("open");
-
-          menuButton.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-        });
-
-      });
-
 
     const searchInput =
       document.getElementById("song-search");

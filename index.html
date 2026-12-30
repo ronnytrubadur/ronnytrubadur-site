@@ -630,6 +630,18 @@
     .gig-clip { margin: 1.5rem auto; width: min(100%, 22rem); }
     .gig-clip video { display: block; width: 100%; height: auto; background: #111; }
     .gig-clip figcaption { margin-top: .5rem; }
+
+    @media (max-width: 760px) and (orientation: portrait) {
+      /* Gi plass til overskrift, bildetekst og bookingknapp med nettleserfeltene synlige. */
+      .social-video h2 { margin-bottom: 0; }
+      .social-video .gig-clip {
+        margin-block: clamp(.75rem, 50svh - 23.75rem, 1.5rem);
+      }
+      .social-video .gig-clip video {
+        max-width: max(10.5rem, calc((100svh - 10rem) * 512 / 910));
+        margin-inline: auto;
+      }
+    }
   </style>
   <link rel="stylesheet" href="/meny.css">
 </head>

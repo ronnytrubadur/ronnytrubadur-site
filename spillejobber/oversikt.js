@@ -19,14 +19,17 @@ async function showGigs() {
     title.textContent = gig.querySelector(".gig-type").textContent + " · " + gig.querySelector(".gig-place").textContent;
     const date = gig.querySelector("time").cloneNode(true);
     details.append(title, date);
+    const links = document.createElement("p");
+    links.className = "archive-links";
+    const clip = gig.querySelector("a.gig-video");
+    if (clip) links.append(clip.cloneNode(true));
     if (gig.dataset.card) {
       const link = document.createElement("a");
       link.href = gig.dataset.card;
       link.textContent = "Hent minnekort";
-      const p = document.createElement("p");
-      p.append(link);
-      details.append(p);
+      links.append(link);
     }
+    if (links.childElementCount) details.append(links);
     article.append(details);
     return article;
   }

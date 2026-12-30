@@ -396,6 +396,15 @@
       font-weight: 600;
     }
 
+    .gig-video {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block: -10px;
+      color: var(--accent);
+      text-underline-offset: .2em;
+    }
+
     .gig-type {
       color: var(--text-muted);
       font-size: 0.92rem;
@@ -918,7 +927,7 @@
           <div class="gig" data-date="2026-11-27" data-card="/spillejobber/lerkendal-2026/" data-photo="/spillejobber/lerkendal-2026/minnekort.jpg">
             <time class="gig-date" datetime="2026-11-27">27. november 2026</time>
             <div class="gig-place">HVK Lerkendal, Trondheim</div>
-            <div class="gig-type">Julebord</div>
+            <div><span class="gig-type">Julebord</span> · <a class="gig-video" href="/firmafest/#lerkendal" aria-label="Se klipp fra julebordet på Lerkendal">Se klipp</a></div>
           </div>
           <div class="gig" data-date="2026-08-15">
             <time class="gig-date" datetime="2026-08-15">15. august 2026</time>
@@ -969,7 +978,7 @@
         <p class="reviews-intro">Har du hørt meg spille? Fortell gjerne hva du syntes.</p>
         <div id="home-reviews" class="reviews-grid" hidden></div>
         <div class="review-actions">
-          <a class="button secondary" href="/anmeldelser/les/">Les anmeldelser</a>
+          <a class="button secondary" data-read-reviews hidden href="/anmeldelser/les/">Les anmeldelser</a>
           <a class="button secondary" href="/anmeldelser/#anmeld">Skriv en anmeldelse</a>
         </div>
         <aside class="review-card memory-panel" aria-labelledby="memory-heading">
@@ -1180,33 +1189,7 @@
   })();
   </script>
 
-<script>
-    (() => {
-      const target=document.getElementById("home-reviews");
-      const controller=new AbortController();
-      const timer=setTimeout(()=>controller.abort(),8000);
-      fetch("https://vtqxgapbfroqfjaasxkv.supabase.co/functions/v1/reviews?limit=3",{headers:{apikey:"sb_publishable_zJ0gr6YI0YcKGLbY0jjTWg_fgeBUhhS"},cache:"no-store",signal:controller.signal})
-        .then(response=>{if(!response.ok)throw Error();return response.json()})
-        .then(data=>{
-          if(!Array.isArray(data.reviews)||!data.reviews.length)return;
-          for(const review of data.reviews.slice(0,3)){
-            const rating=Number(review.rating);
-            if(!Number.isInteger(rating)||rating<1||rating>5)continue;
-            const article=document.createElement("article");article.className="review-card";
-            const stars=document.createElement("div");stars.className="review-stars";stars.textContent="★".repeat(rating)+"☆".repeat(5-rating);stars.setAttribute("aria-label",rating+" av 5 stjerner");
-            const name=document.createElement("strong");name.textContent=review.display_name||"Anonym";
-            const source=document.createElement("small");source.textContent=review.source==="organizer"?"Arrangørreferanse":"Publikumsomtale";
-            article.append(stars,name,source);
-            if(typeof review.body==="string"&&review.body){const body=document.createElement("p");body.textContent=review.body.length>240?review.body.slice(0,240).trimEnd()+"…":review.body;article.append(body);}
-            target.append(article);
-          }
-          target.hidden=!target.children.length;
-        })
-        .catch(()=>{/* Booking og navigasjon skal alltid fungere, også ved databasefeil. */})
-        .finally(()=>clearTimeout(timer));
-    })();
-  </script>
-
+  <script defer src="/anmeldelser/utdrag.js"></script>
 <script src="/booking-klikk.js" defer></script>
 </body>
 </html>
